@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz</title>
+
+<style>
+body { background:#0f172a; color:white; text-align:center; font-family:Arial; }
+
+nav { padding:15px; background:#020617; }
+nav a { color:#60a5fa; margin:20px; }
+
+.question {
+  background:#1e293b;
+  margin:20px auto;
+  padding:20px;
+  width:60%;
+  border-radius:10px;
+}
+
+button { padding:10px; margin:5px; }
+
+#badge { color:gold; font-size:28px; }
+</style>
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Information</a>
+<a href="graphs.html">Statistics</a>
+<a href="quiz.html">Quiz</a>
+</nav>
+
+<h1>Quiz</h1>
+
+<div id="score">Score: 0 / 5</div>
+
+<div class="question">
+<p>1. Type 2 Diabetes is:</p>
+<button onclick="ans(this,true)">Noninfectious</button>
+<button onclick="ans(this,false)">Infectious</button>
+</div>
+
+<div class="question">
+<p>2. A major risk factor is:</p>
+<button onclick="ans(this,true)">Poor diet</button>
+<button onclick="ans(this,false)">Drinking water</button>
+</div>
+
+<div class="question">
+<p>3. Diabetes affects:</p>
+<button onclick="ans(this,true)">Blood sugar</button>
+<button onclick="ans(this,false)">Hair growth</button>
+</div>
+
+<div class="question">
+<p>4. Exercise is:</p>
+<button onclick="ans(this,true)">Primary prevention</button>
+<button onclick="ans(this,false)">Tertiary prevention</button>
+</div>
+
+<div class="question">
+<p>5. Diabetes can damage:</p>
+<button onclick="ans(this,true)">Kidneys</button>
+<button onclick="ans(this,false)">Nails</button>
+</div>
+
+<div id="result"></div>
+<div id="badge"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+let score = 0;
+let total = 5;
+let answered = 0;
+
+function ans(btn, correct){
+  if(btn.disabled) return;
+
+  let buttons = btn.parentElement.querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+
+  if(correct){
+    score++;
+    btn.style.background = "green";
+  } else {
+    btn.style.background = "red";
+  }
+
+  answered++;
+
+  document.getElementById("score").innerText =
+    "Score: " + score + " / " + total;
+
+  if(answered === total){
+    let percent = Math.round((score / total) * 100);
+
+    document.getElementById("result").innerText =
+      "Final Score: " + percent + "%";
+
+    if(percent >= 80){
+      document.getElementById("badge").innerText = "🏆 YOU PASSED!";
+    }
+
+    if(percent === 100){
+      confetti({
+        particleCount: 150,
+        spread: 90
+      });
+    }
+  }
+}
+</script>
+
+</body>
+</html>
